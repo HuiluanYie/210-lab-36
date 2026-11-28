@@ -5,7 +5,6 @@
 using namespace std;
 
 int main() {
-    
     IntBinaryTree t;
     string c;
 
@@ -20,22 +19,8 @@ int main() {
     {
         t.insertNode(c);
     }
-    
-
 
     t.displayInOrder();
-    cout << endl;
 
-    if (t.searchNode("F6Mq5IOx"))
-        cout << "found\n";
-    else
-        cout << "not found\n";
-
-    t.displayPreOrder();
-    cout << endl;
-    
-    t.remove("FZM7WFWY");
-
-    t.displayPostOrder();
     return 0;
 }
