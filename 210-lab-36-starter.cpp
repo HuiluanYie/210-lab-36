@@ -7,6 +7,7 @@ using namespace std;
 int main() {
     IntBinaryTree t;
     string c;
+    int i;
 
     // file input
     ifstream fin("codes.txt");
@@ -21,6 +22,38 @@ int main() {
     }
 
     t.displayInOrder();
+
+    // menu
+    do
+    {
+        cin >> i;
+        switch (i)
+        {
+        case 1:
+            // add
+            break;
+
+        case 2:
+            /* code */
+            break;
+
+        case 3:
+            /* code */
+            break;
+
+        case 4:
+            /* code */
+            break;
+
+        case 5:
+            /* code */
+            break;
+        
+        default:
+            break;
+        }
+    } while (i != 5);
+    
 
     return 0;
 }
