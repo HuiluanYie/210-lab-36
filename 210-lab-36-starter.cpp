@@ -52,12 +52,25 @@ int main() {
 
         case 3:
             // search
-            t.searchNode(c);
+            cout << "Enter the code to search for: ";
+            cin >> c;
+            if (t.searchNode(c))
+            {
+                cout << "Found\n";
+            }
+            else
+            {
+                cout << "Not found\n";
+            }
             break;
 
         case 4:
             // modify
+            cout << "Enter the code to modify: ";
+            cin >> c;
             t.remove(c);
+            cout << "Enter the new code: ";
+            cin >> c;
             t.insertNode(c);
             break;
 
