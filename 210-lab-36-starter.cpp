@@ -19,6 +19,7 @@ int main() {
     {
         t.insertNode(c);
     }
+    fin.close();
 
     t.displayInOrder();
 
@@ -30,7 +31,8 @@ int main() {
         cout << "[2] Delete a record\n";
         cout << "[3] Search for a record\n";
         cout << "[4] Modify a record\n";
-        cout << "[5] Exit\n";
+        cout << "[5] Display the records\n";
+        cout << "[6] Exit\n";
         cout << "Choice --> ";
 
         cin >> i;
@@ -47,7 +49,14 @@ int main() {
             // delete
             cout << "Enter the code to delete: ";
             cin >> c;
-            t.remove(c);
+            if (t.searchNode(c))
+            {
+                t.remove(c);
+            }
+            else
+            {
+                cout << "Not found\n";
+            }
             break;
 
         case 3:
@@ -68,13 +77,25 @@ int main() {
             // modify
             cout << "Enter the code to modify: ";
             cin >> c;
-            t.remove(c);
-            cout << "Enter the new code: ";
-            cin >> c;
-            t.insertNode(c);
+            if (t.searchNode(c))
+            {
+                t.remove(c);
+                cout << "Enter the new code: ";
+                cin >> c;
+                t.insertNode(c);
+            }
+            else
+            {
+                cout << "Not found\n";
+            }
             break;
 
         case 5:
+            // display
+            t.displayPreOrder();
+            break;
+
+        case 6:
             // exit
             cout << "Exiting program\n";
             break;
@@ -83,7 +104,7 @@ int main() {
             cout << "Invalid choice\n";
             break;
         }
-    } while (i != 5);
+    } while (i != 6);
     
     return 0;
 }
