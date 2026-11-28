@@ -12,6 +12,19 @@ int main() {
     t.insertNode("test3");
 
     t.displayInOrder();
+    cout << endl;
+
+    if (t.searchNode("test3"))
+        cout << "found\n";
+    else
+        cout << "not found\n";
+
+    t.displayPreOrder();
+    cout << endl;
+    
+    t.remove("test2");
+
+    t.displayPostOrder();
 
     /*
     void insertNode(string);
