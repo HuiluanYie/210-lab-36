@@ -1,20 +1,32 @@
 // COMSC-210 | Lab 36 | Huiluan Yie
 #include <iostream>
+#include <fstream>
 #include "IntBinaryTree.h"
 using namespace std;
 
 int main() {
     
     IntBinaryTree t;
+    string c;
 
-    t.insertNode("test1");
-    t.insertNode("test2");
-    t.insertNode("test3");
+    // file input
+    ifstream fin("codes.txt");
+    if (!fin) {
+        cout << "Fail to open codes.txt\n";
+        return -1;
+    }
+
+    while (fin >> c)
+    {
+        t.insertNode(c);
+    }
+    
+
 
     t.displayInOrder();
     cout << endl;
 
-    if (t.searchNode("test3"))
+    if (t.searchNode("F6Mq5IOx"))
         cout << "found\n";
     else
         cout << "not found\n";
@@ -22,18 +34,8 @@ int main() {
     t.displayPreOrder();
     cout << endl;
     
-    t.remove("test2");
+    t.remove("FZM7WFWY");
 
     t.displayPostOrder();
-
-    /*
-    void insertNode(string);
-    bool searchNode(string);
-    void remove(string);
-
-    // Public wrappers for tree traversal functions.
-    void displayInOrder() const     {  displayInOrder(root); }
-    void displayPreOrder() const    {  displayPreOrder(root); }
-    void displayPostOrder() const   {  displayPostOrder(root); }*/
     return 0;
 }
