@@ -5,6 +5,22 @@ using namespace std;
 
 int main() {
     
-    cout << "running";
+    IntBinaryTree t;
+
+    t.insertNode("test1");
+    t.insertNode("test2");
+    t.insertNode("test3");
+
+    t.displayInOrder();
+
+    /*
+    void insertNode(string);
+    bool searchNode(string);
+    void remove(string);
+
+    // Public wrappers for tree traversal functions.
+    void displayInOrder() const     {  displayInOrder(root); }
+    void displayPreOrder() const    {  displayPreOrder(root); }
+    void displayPostOrder() const   {  displayPostOrder(root); }*/
     return 0;
 }
