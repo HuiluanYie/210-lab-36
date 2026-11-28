@@ -15,7 +15,6 @@ int main() {
         cout << "Fail to open codes.txt\n";
         return -1;
     }
-
     while (fin >> c)
     {
         t.insertNode(c);
@@ -26,34 +25,52 @@ int main() {
     // menu
     do
     {
+        cout << "\n=== Records BST menu ===\n";
+        cout << "[1] Add a record\n";
+        cout << "[2] Delete a record\n";
+        cout << "[3] Search for a record\n";
+        cout << "[4] Modify a record\n";
+        cout << "[5] Exit\n";
+        cout << "Choice --> ";
+
         cin >> i;
         switch (i)
         {
         case 1:
             // add
+            cout << "Enter the code to add: ";
+            cin >> c;
+            t.insertNode(c);
             break;
 
         case 2:
-            /* code */
+            // delete
+            cout << "Enter the code to delete: ";
+            cin >> c;
+            t.remove(c);
             break;
 
         case 3:
-            /* code */
+            // search
+            t.searchNode(c);
             break;
 
         case 4:
-            /* code */
+            // modify
+            t.remove(c);
+            t.insertNode(c);
             break;
 
         case 5:
-            /* code */
+            // exit
+            cout << "Exiting program\n";
             break;
         
         default:
+            cout << "Invalid choice\n";
             break;
         }
     } while (i != 5);
     
-
     return 0;
 }

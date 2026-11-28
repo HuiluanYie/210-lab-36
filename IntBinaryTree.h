@@ -61,12 +61,12 @@ void IntBinaryTree::insert(TreeNode *&nodePtr, TreeNode *&newNode) {
       insert(nodePtr->right, newNode);    // Search the right branch
 }
 
-// insertNode creates a new node to hold num as its value,
+// insertNode creates a new node to hold s as its value,
 // and passes it to the insert function.                  
 void IntBinaryTree::insertNode(string s) {
    TreeNode *newNode;      // Pointer to a new node.
 
-   // Create a new node and store num in it.
+   // Create a new node and store s in it.
    newNode = new TreeNode;
    newNode->value = s;
    newNode->left = newNode->right = nullptr;
@@ -106,13 +106,13 @@ bool IntBinaryTree::searchNode(string s) {
 }
 
 // remove calls deleteNode to delete the      
-// node whose value member is the same as num.
+// node whose value member is the same as s.
 void IntBinaryTree::remove(string s) {
    deleteNode(s, root);
 }
 
 // deleteNode deletes the node whose value 
-// member is the same as num.              
+// member is the same as s.              
 void IntBinaryTree::deleteNode(string s, TreeNode *&nodePtr) {
    if (s < nodePtr->value)
       deleteNode(s, nodePtr->left);
